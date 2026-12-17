@@ -3,8 +3,8 @@
   "private": true,
   "version": "0.0.0",
   "dependencies": {
-    "ag-grid-community": "latest",
-    "ag-grid-enterprise": "latest"
+    "ag-grid-community": "^37.0.0",
+    "ag-grid-enterprise": "^37.0.0"
   },
   "author": "Sean Landsman <sean@thelandsmans.com>",
   "license": "MIT",

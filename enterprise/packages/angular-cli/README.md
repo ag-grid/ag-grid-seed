@@ -1,27 +1,30 @@
-# AngularCli
+# AG Grid + Angular CLI
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.7.
+A minimal AG Grid Enterprise app showing a grid of cars with the Columns and Filters side bar, row grouping, pivoting, set filters, range and row selection, and a status bar.
 
-## Development server
+## Requirements
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Node.js 22.22.3 or later (Angular 22 requirement: `^22.22.3 || ^24.15.0 || >=26`).
 
-## Code scaffolding
+## Run
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm install
+npm start
+```
 
-## Build
+Then open http://localhost:4200/
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Build for production with `npm run build`; the output goes to `dist/angular-cli`.
 
-## Running unit tests
+Run the unit tests with `npm test` (Vitest).
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## License key
 
-## Running end-to-end tests
+Replace the placeholder license key in `src/app/app.component.ts` with your own. Without one the grid works but logs a license warning in the console.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Modules
 
-## Further help
+`AllEnterpriseModule` is registered for convenience so every Community and Enterprise feature works. For smaller production bundles register only the modules you use: https://www.ag-grid.com/angular-data-grid/modules/
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+In development, `enableDevValidations()` adds detailed console diagnostics for grid options and column definitions. It is guarded by the dev-mode flag so it is not part of production builds.

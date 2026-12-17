@@ -1,0 +1,46 @@
+name: Validate seeds
+
+# Checks that each seed still works when copied: clean install, dev server and
+# production build, each opened in a headless browser to confirm the grid renders.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: ${{ matrix.seed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        seed:
+          - angular-cli
+          - create-next-app
+          - javascript-umd
+          - nuxt-vue3
+          - vite-react
+          - vite-typescript
+          - vite-vue3
+          - webpack5-javascript
+          - webpack5-typescript
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install validation tooling
+        working-directory: scripts
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Validate ${{ matrix.seed }}
+        run: node scripts/validate-seeds.mjs ${{ matrix.seed }}

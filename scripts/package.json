@@ -1,0 +1,12 @@
+{
+  "name": "ag-grid-seed-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Tooling that validates the seed projects work when copied and installed",
+  "scripts": {
+    "validate": "node validate-seeds.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
