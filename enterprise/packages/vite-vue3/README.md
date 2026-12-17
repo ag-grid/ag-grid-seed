@@ -1,7 +1,30 @@
-# Vue 3 + Vite
+# AG Grid + Vite + Vue 3
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A minimal AG Grid Enterprise app showing a grid of cars with the Columns and Filters side bar, row grouping, pivoting, set filters, range and row selection, and a status bar.
 
-## Recommended IDE Setup
+## Requirements
 
-- [VS Code](https://code.visualstudio.com/) + [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (previously Volar) and disable Vetur
+Node.js 20.19 or later (or 22.12 or later).
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173/
+
+Build for production with `npm run build`; the output goes to `dist`.
+
+Preview the production build with `npm run preview`.
+
+## License key
+
+Replace the placeholder license key in `src/App.vue` with your own. Without one the grid works but logs a license warning in the console.
+
+## Modules
+
+`AllEnterpriseModule` is registered for convenience so every Community and Enterprise feature works. For smaller production bundles register only the modules you use: https://www.ag-grid.com/vue-data-grid/modules/
+
+In development, `enableDevValidations()` adds detailed console diagnostics for grid options and column definitions. It is guarded by the dev-mode flag so it is not part of production builds.

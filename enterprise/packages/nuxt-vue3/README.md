@@ -1,75 +1,30 @@
-# Nuxt 3 Minimal Starter
+# AG Grid + Nuxt
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A minimal AG Grid Enterprise app showing a grid of cars with the Columns and Filters side bar, row grouping, pivoting, set filters, range and row selection, and a status bar.
 
-## Setup
+## Requirements
 
-Make sure to install the dependencies:
+Node.js 22.22.3 or later (Nuxt 4 requirement: `^22.22.3 || ^24.15.0 || >=26`).
+
+## Run
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Then open http://localhost:3000/
 
-Build the application for production:
+Build for production with `npm run build`; the output goes to `.output`.
 
-```bash
-# npm
-npm run build
+Preview the production build with `npm run preview`.
 
-# pnpm
-pnpm run build
+## License key
 
-# yarn
-yarn build
+Replace the placeholder license key in `app/app.vue` with your own. Without one the grid works but logs a license warning in the console.
 
-# bun
-bun run build
-```
+## Modules
 
-Locally preview production build:
+`AllEnterpriseModule` is registered for convenience so every Community and Enterprise feature works. For smaller production bundles register only the modules you use: https://www.ag-grid.com/vue-data-grid/modules/
 
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+In development, `enableDevValidations()` adds detailed console diagnostics for grid options and column definitions. It is guarded by the dev-mode flag so it is not part of production builds.

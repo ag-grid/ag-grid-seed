@@ -9,16 +9,19 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.4.21",
-    "ag-grid-vue3": "latest",
-    "ag-grid-community": "latest",
-    "ag-grid-enterprise": "latest"
+    "vue": "^3.5.47",
+    "ag-grid-vue3": "^37.0.0",
+    "ag-grid-community": "^37.0.0",
+    "ag-grid-enterprise": "^37.0.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.0.4",
-    "vite": "^5.2.0"
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.4"
   },
   "author": "Sean Landsman <sean@thelandsmans.com>",
   "license": "MIT",
-  "homepage": "https://www.ag-grid.com/"
+  "homepage": "https://www.ag-grid.com/",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
 }

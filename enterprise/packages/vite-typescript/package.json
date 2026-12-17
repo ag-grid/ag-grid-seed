@@ -9,14 +9,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "ag-grid-community": "latest",
-    "ag-grid-enterprise": "latest"
+    "ag-grid-community": "^37.0.0",
+    "ag-grid-enterprise": "^37.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.2.2",
-    "vite": "^5.2.0"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4"
   },
   "author": "Sean Landsman <sean@thelandsmans.com>",
   "license": "MIT",
-  "homepage": "https://www.ag-grid.com/"
+  "homepage": "https://www.ag-grid.com/",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
 }
