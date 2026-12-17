@@ -52,7 +52,7 @@ const statusBar: StatusBar = {
   statusPanels: [
     { statusPanel: "agTotalAndFilteredRowCountComponent", align: "left" },
     { statusPanel: "agSelectedRowCountComponent", align: "center" },
-    { statusPanel: "agAggregationComponent", align: "right" },
+    { statusPanel: "agAggregationComponent" },
   ],
 };
 
@@ -81,14 +81,14 @@ export default function Home() {
   ]);
 
   const [colDefs] = useState<ColDef<ICar>[]>([
-    { field: "make", filter: "agSetColumnFilter" },
+    { field: "make" },
     { field: "model" },
-    { field: "type", filter: "agSetColumnFilter" },
-    { field: "fuel", filter: "agSetColumnFilter" },
-    { field: "year", type: "numericColumn" },
+    { field: "type" },
+    { field: "fuel" },
+    { field: "year", filter: "agNumberColumnFilter" },
     {
       field: "price",
-      type: "numericColumn",
+      filter: "agNumberColumnFilter",
       enableValue: true,
       aggFunc: "sum",
       enableRowGroup: false,
