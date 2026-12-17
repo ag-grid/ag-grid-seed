@@ -1,7 +1,13 @@
 import { useState } from "react";
 
 import { AgGridReact } from "ag-grid-react"; // React Data Grid Component
-import { enableDevValidations, ModuleRegistry } from "ag-grid-community";
+import {
+  ColDef,
+  enableDevValidations,
+  ModuleRegistry,
+  RowSelectionOptions,
+  StatusBar,
+} from "ag-grid-community";
 import { AllEnterpriseModule, LicenseManager } from "ag-grid-enterprise";
 
 // All Community and Enterprise modules are registered for convenience; for smaller bundles
@@ -13,6 +19,15 @@ LicenseManager.setLicenseKey("<your license key>");
 // so production builds stay small.
 if (import.meta.env.DEV) {
   enableDevValidations();
+}
+
+interface ICar {
+  make: string;
+  model: string;
+  type: string;
+  fuel: string;
+  year: number;
+  price: number;
 }
 
 const currencyFormatter = new Intl.NumberFormat("en-US", {
@@ -30,9 +45,9 @@ const defaultColDef = {
   enablePivot: true,
 };
 
-const rowSelection = { mode: "multiRow" };
+const rowSelection: RowSelectionOptions<ICar> = { mode: "multiRow" };
 
-const statusBar = {
+const statusBar: StatusBar = {
   statusPanels: [
     { statusPanel: "agTotalAndFilteredRowCountComponent", align: "left" },
     { statusPanel: "agSelectedRowCountComponent", align: "center" },
@@ -41,7 +56,7 @@ const statusBar = {
 };
 
 function App() {
-  const [rowData] = useState([
+  const [rowData] = useState<ICar[]>([
     { make: "Toyota", model: "Celica", type: "Sports", fuel: "Petrol", year: 2021, price: 35000 },
     { make: "Ford", model: "Mondeo", type: "Sedan", fuel: "Diesel", year: 2022, price: 32000 },
     { make: "Porsche", model: "Boxster", type: "Sports", fuel: "Petrol", year: 2023, price: 72000 },
@@ -64,7 +79,7 @@ function App() {
     { make: "Honda", model: "Civic", type: "Hatchback", fuel: "Petrol", year: 2022, price: 27000 },
   ]);
 
-  const [colDefs] = useState([
+  const [colDefs] = useState<ColDef<ICar>[]>([
     { field: "make" },
     { field: "model" },
     { field: "type" },

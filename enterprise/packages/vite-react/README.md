@@ -1,4 +1,4 @@
-# AG Grid + Vite + React
+# AG Grid + Vite + React + TypeScript
 
 A minimal AG Grid Enterprise app showing a grid of cars with the Columns and Filters side bar, row grouping, pivoting, set filters, range and row selection, and a status bar.
 
@@ -21,7 +21,7 @@ Lint with `npm run lint`, preview the production build with `npm run preview`.
 
 ## License key
 
-Replace the placeholder license key in `src/App.jsx` with your own. Without one the grid works but logs a license warning in the console.
+Replace the placeholder license key in `src/App.tsx` with your own. Without one the grid works but logs a license warning in the console.
 
 ## Modules
 
